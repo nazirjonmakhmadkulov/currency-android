@@ -3,6 +3,7 @@ package com.developer.datastore
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import kotlin.enums.enumEntries
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
@@ -27,3 +28,19 @@ fun SharedPreferences.boolean(default: Boolean = false, key: String? = null) =
         override fun setValue(thisRef: Any, property: KProperty<*>, value: Boolean) =
             edit { putBoolean(key ?: property.name, value) }
     }
+
+inline fun <reified T : Enum<T>> SharedPreferences.enumValue(
+    default: T,
+    key: String? = null,
+    crossinline legacyBoolean: (Boolean) -> T? = { null }
+) = object : ReadWriteProperty<Any, T> {
+    override fun getValue(thisRef: Any, property: KProperty<*>): T =
+        when (val value = all[key ?: property.name]) {
+            is String -> enumEntries<T>().firstOrNull { it.name == value } ?: default
+            is Boolean -> legacyBoolean(value) ?: default
+            else -> default
+        }
+
+    override fun setValue(thisRef: Any, property: KProperty<*>, value: T) =
+        edit { putString(key ?: property.name, value.name) }
+}

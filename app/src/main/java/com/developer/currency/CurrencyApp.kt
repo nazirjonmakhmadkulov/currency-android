@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
 import com.developer.domain.AppSettings
 import com.developer.domain.LocaleManager
+import com.developer.setting.toNightMode
 import com.google.firebase.FirebaseApp
 import com.yandex.mobile.ads.common.YandexAds
 import dagger.hilt.android.HiltAndroidApp
@@ -36,10 +37,6 @@ class CurrencyApp : Application() {
             Timber.tag(YANDEX_MOBILE_ADS_TAG).d("SDK initialized")
         }
 
-        if (appSettings.theme) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-        }
+        AppCompatDelegate.setDefaultNightMode(appSettings.theme.toNightMode())
     }
 }

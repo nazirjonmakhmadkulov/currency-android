@@ -17,6 +17,7 @@
     <string name="pol_update">12-hour mode</string>
 
     <string name="theme_app">Application theme</string>
+    <string name="theme_system">System default</string>
     <string name="theme_light">Light theme</string>
     <string name="theme_dark">Dark theme</string>
 

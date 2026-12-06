@@ -9,13 +9,16 @@
     </PreferenceCategory>
 
     <PreferenceCategory app:iconSpaceReserved="false">
-        <SwitchPreferenceCompat
+        <ListPreference
+            app:defaultValue="SYSTEM"
+            app:dialogTitle="@string/theme_app"
+            app:entries="@array/theme_entries"
+            app:entryValues="@array/theme_values"
             app:icon="@drawable/baseline_color_lens"
             app:iconSpaceReserved="false"
-            app:key="theme"
-            app:summaryOff="@string/theme_light"
-            app:summaryOn="@string/theme_dark"
-            app:title="@string/theme_app" />
+            app:key="theme_mode"
+            app:title="@string/theme_app"
+            app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
     <PreferenceCategory app:iconSpaceReserved="false">

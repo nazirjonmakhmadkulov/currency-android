@@ -2,7 +2,6 @@ package com.developer.setting
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatDelegate
@@ -16,6 +15,7 @@ import androidx.preference.SwitchPreferenceCompat
 import by.kirich1409.viewbindingdelegate.viewBinding
 import com.developer.common.FAVORITE_VALUTE
 import com.developer.domain.LocaleManager
+import com.developer.domain.ThemeMode
 import com.developer.setting.databinding.FragmentSettingBinding
 import com.developer.sync.initializers.Sync
 import dagger.hilt.android.AndroidEntryPoint
@@ -69,7 +69,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.root_preferences, rootKey)
         val autoUpdate = findPreference<SwitchPreferenceCompat>("auto")
-        val themeApp = findPreference<SwitchPreferenceCompat>("theme")
+        val themeApp = findPreference<ListPreference>("theme_mode")
         val listPreference = findPreference<ListPreference>("key_language")
         val favorite = findPreference<Preference>("favorite")
         val widget = findPreference<Preference>("widget")
@@ -103,26 +103,12 @@ class SettingsFragment : PreferenceFragmentCompat() {
             false
         }
 
-        themeApp?.isChecked = viewModel.theme
-        themeApp?.onPreferenceClickListener = Preference.OnPreferenceClickListener {
-            when (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) {
-                Configuration.UI_MODE_NIGHT_YES -> AppCompatDelegate.setDefaultNightMode(
-                    AppCompatDelegate.MODE_NIGHT_NO
-                )
-
-                Configuration.UI_MODE_NIGHT_NO -> AppCompatDelegate.setDefaultNightMode(
-                    AppCompatDelegate.MODE_NIGHT_YES
-                )
-            }
-            if (themeApp.isChecked) {
-                themeApp.isChecked = true
-                viewModel.theme = true
-            } else {
-                themeApp.isChecked = false
-                viewModel.theme = false
-            }
-            requireActivity().recreate()
-            false
+        themeApp?.value = viewModel.themeMode.name
+        themeApp?.setOnPreferenceChangeListener { _, newValue ->
+            val themeMode = ThemeMode.fromValue(newValue as? String)
+            viewModel.themeMode = themeMode
+            AppCompatDelegate.setDefaultNightMode(themeMode.toNightMode())
+            true
         }
 
         listPreference?.setOnPreferenceChangeListener { preference, newValue ->
@@ -138,3 +124,10 @@ class SettingsFragment : PreferenceFragmentCompat() {
         }
     }
 }
+
+fun ThemeMode.toNightMode(): Int =
+    when (this) {
+        ThemeMode.SYSTEM -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        ThemeMode.LIGHT -> AppCompatDelegate.MODE_NIGHT_NO
+        ThemeMode.DARK -> AppCompatDelegate.MODE_NIGHT_YES
+    }
