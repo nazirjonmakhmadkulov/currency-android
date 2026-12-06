@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import kotlin.enums.enumEntries
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
+import timber.log.Timber
 
 fun Context.getSharedPreference(name: String? = "currency"): SharedPreferences =
     this.getSharedPreferences(name, Context.MODE_PRIVATE)
@@ -36,7 +37,11 @@ inline fun <reified T : Enum<T>> SharedPreferences.enumValue(
 ) = object : ReadWriteProperty<Any, T> {
     override fun getValue(thisRef: Any, property: KProperty<*>): T =
         when (val value = all[key ?: property.name]) {
-            is String -> enumEntries<T>().firstOrNull { it.name == value } ?: default
+            is String -> enumEntries<T>().firstOrNull { it.name == value } ?: run {
+                Timber.w("Unknown stored value \"$value\" for \"${property.name}\", using $default")
+                default
+            }
+
             is Boolean -> legacyBoolean(value) ?: default
             else -> default
         }

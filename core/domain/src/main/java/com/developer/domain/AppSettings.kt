@@ -8,9 +8,9 @@ import javax.inject.Inject
 class AppSettings @Inject constructor(
     private val preference: SharedPreferences
 ) {
-    var language by preference.string("ru")
+    var language by preference.string("ru", key = "language")
 
-    var theme by preference.enumValue(ThemeMode.SYSTEM) {
+    var theme by preference.enumValue(ThemeMode.SYSTEM, key = "theme") {
         if (it) ThemeMode.DARK else ThemeMode.LIGHT
     }
 }

@@ -103,12 +103,16 @@ class SettingsFragment : PreferenceFragmentCompat() {
             false
         }
 
-        themeApp?.value = viewModel.themeMode.name
-        themeApp?.setOnPreferenceChangeListener { _, newValue ->
-            val themeMode = ThemeMode.fromValue(newValue as? String)
-            viewModel.themeMode = themeMode
-            AppCompatDelegate.setDefaultNightMode(themeMode.toNightMode())
-            true
+        themeApp?.apply {
+            // Единственный источник истины — AppSettings; виджет не должен хранить свою копию значения.
+            isPersistent = false
+            value = viewModel.themeMode.name
+            setOnPreferenceChangeListener { _, newValue ->
+                val themeMode = ThemeMode.fromValue(newValue as? String)
+                viewModel.themeMode = themeMode
+                AppCompatDelegate.setDefaultNightMode(themeMode.toNightMode())
+                true
+            }
         }
 
         listPreference?.setOnPreferenceChangeListener { preference, newValue ->

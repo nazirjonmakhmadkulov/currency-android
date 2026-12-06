@@ -17,7 +17,7 @@ class SettingsViewModel @Inject constructor(
     @AppVersion val appVersion: String,
     @MarketUrl val marketUrl: String
 ) : ViewModel() {
-    var authUpdate by preference.string()
+    var authUpdate by preference.string(key = "authUpdate")
 
     var themeMode: ThemeMode
         get() = appSettings.theme
