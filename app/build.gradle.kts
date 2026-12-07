@@ -21,6 +21,7 @@ android {
     val unitId2 = prop["unitId2"] as? String ?: ""
 
     compileSdk = 37
+    compileSdkMinor = 2
     defaultConfig {
         applicationId = "com.developer.valyutaapp"
         minSdk = 24
@@ -29,7 +30,6 @@ android {
         versionName = "2.6.9"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        multiDexEnabled = true
         buildConfigField("String", "UNIT_ID1", unitId1)
         buildConfigField("String", "UNIT_ID2", unitId2)
     }
@@ -43,8 +43,8 @@ android {
 
     buildTypes {
         debug {
-            isMinifyEnabled = false
             isDebuggable = true
+            isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         release {
@@ -140,7 +140,6 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
 
     implementation(libs.androidx.work.ktx)
-    implementation(libs.koin.androidx.workmanager)
     implementation(libs.hilt.ext.work)
 
     // Logging:

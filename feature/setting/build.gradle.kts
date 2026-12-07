@@ -16,6 +16,4 @@ dependencies {
     implementation(libs.androidx.work.ktx)
     implementation(libs.hilt.ext.work)
     ksp(libs.hilt.ext.compiler)
-
-    implementation(libs.koin.androidx.workmanager)
 }

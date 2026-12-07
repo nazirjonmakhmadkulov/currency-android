@@ -18,6 +18,6 @@ internal object DatabaseModule {
     @Singleton
     fun providesCurrencyDatabase(@ApplicationContext context: Context): CurrencyDatabase =
         Room.databaseBuilder(context, CurrencyDatabase::class.java, DB_NAME)
-            .fallbackToDestructiveMigration()
+            .fallbackToDestructiveMigration(false)
             .build()
 }
