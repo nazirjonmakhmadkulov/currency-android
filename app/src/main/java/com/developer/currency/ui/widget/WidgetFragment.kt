@@ -9,7 +9,6 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import by.kirich1409.viewbindingdelegate.viewBinding
-import com.developer.common.Item
 import com.developer.common.Utils
 import com.developer.currency.R
 import com.developer.currency.databinding.FragmentWidgetBinding
@@ -26,9 +25,6 @@ class WidgetFragment : Fragment(R.layout.fragment_widget) {
     private var dialog: AlertDialog? = null
 
     private var currencies: MutableList<Currency> = mutableListOf()
-    private val valuteList: MutableList<Item> by lazy(LazyThreadSafetyMode.NONE) {
-        MutableList(currencies.size) { currencies[it] }
-    }
     private val valCursAdapter: BaseAdapter = BaseAdapter(listOf(ValDialogAdapter(::onItemValute)))
 
     override fun onViewCreated(
@@ -83,7 +79,7 @@ class WidgetFragment : Fragment(R.layout.fragment_widget) {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = valCursAdapter
         }
-        valCursAdapter.submitList(valuteList)
+        valCursAdapter.submitList(currencies.toList())
         materialAlertDialogBuilder.setView(view)
         dialog = materialAlertDialogBuilder.create()
         dialog?.show()

@@ -7,7 +7,6 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import by.kirich1409.viewbindingdelegate.viewBinding
-import com.developer.common.Item
 import com.developer.common.PATH_EXP
 import com.developer.common.Utils
 import com.developer.currencies.databinding.FragmentCurrenciesBinding
@@ -21,10 +20,6 @@ class CurrenciesFragment : Fragment(R.layout.fragment_currencies) {
     private val viewBinding by viewBinding(FragmentCurrenciesBinding::bind)
     private val viewModel: CurrenciesViewModel by viewModels()
 
-    private var currencies: MutableList<Currency> = mutableListOf()
-    private val valuteList: MutableList<Item> by lazy(LazyThreadSafetyMode.NONE) {
-        MutableList(currencies.size) { currencies[it] }
-    }
     private val currenciesAdapter: BaseAdapter = BaseAdapter(listOf(CurrenciesAdapter(::onItemCurrency)))
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -54,8 +49,7 @@ class CurrenciesFragment : Fragment(R.layout.fragment_currencies) {
     }
 
     private fun setCurrencies(currencies: List<Currency>) {
-        this.currencies = currencies.toMutableList()
-        currenciesAdapter.submitList(valuteList)
+        currenciesAdapter.submitList(currencies.toList())
     }
 
     private fun onItemCurrency(item: Currency) {

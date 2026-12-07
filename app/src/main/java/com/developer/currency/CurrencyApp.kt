@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import com.developer.domain.AppSettings
 import com.developer.domain.LocaleManager
 import com.developer.setting.toNightMode
+import com.developer.sync.initializers.Sync
 import com.google.firebase.FirebaseApp
 import com.yandex.mobile.ads.common.YandexAds
 import dagger.hilt.android.HiltAndroidApp
@@ -38,5 +39,9 @@ class CurrencyApp : Application() {
         }
 
         AppCompatDelegate.setDefaultNightMode(appSettings.theme.toNightMode())
+
+        if (appSettings.autoUpdate == "1") {
+            Sync.initialize(this)
+        }
     }
 }

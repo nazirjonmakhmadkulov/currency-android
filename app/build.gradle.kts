@@ -126,6 +126,7 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.domain)
     implementation(projects.core.navigation)
+    implementation(projects.sync)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

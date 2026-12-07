@@ -36,22 +36,28 @@ class ConverterAdapter(private val onItemChange: (Int, String, Int, String) -> U
         binding: ItemConverterBinding,
         private val onItemChange: (Int, String, Int, String) -> Unit
     ) : BaseViewHolder<ItemConverterBinding, Currency>(binding) {
-        override fun onBind(item: Currency) = with(binding) {
-            super.onBind(item)
-            moneyConvert.doOnTextChanged { text, _, _, _ ->
+        init {
+            binding.moneyConvert.doOnTextChanged { text, _, _, _ ->
+                if (!::item.isInitialized) return@doOnTextChanged
                 try {
                     onItemChange(item.id, text.toString(), item.nominal, item.value2)
                 } catch (e: NumberFormatException) {
                     Timber.e("NumberFormatException $e")
                 }
             }
-            moneyConvert.setOnFocusChangeListener { _, hasFocus ->
-                if (hasFocus) onItemChange(item.id, "0.0", 0, "0.0")
-                else {
+            binding.moneyConvert.setOnFocusChangeListener { _, hasFocus ->
+                if (!::item.isInitialized) return@setOnFocusChangeListener
+                if (hasFocus) {
+                    onItemChange(item.id, "0.0", 0, "0.0")
+                } else {
                     binding.moneyConvert.setText("")
                     binding.moneyConvert.hint = "0.0"
                 }
             }
+        }
+
+        override fun onBind(item: Currency) = with(binding) {
+            super.onBind(item)
             val drawable = root.context.getImageRes(item.charCode)
             iconValute.setImageDrawable(drawable)
             charCode.text = item.charCode

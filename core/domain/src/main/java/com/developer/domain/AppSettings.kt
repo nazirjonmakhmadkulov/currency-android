@@ -13,4 +13,6 @@ class AppSettings @Inject constructor(
     var theme by preference.enumValue(ThemeMode.SYSTEM, key = "theme") {
         if (it) ThemeMode.DARK else ThemeMode.LIGHT
     }
+
+    var autoUpdate by preference.string(key = "authUpdate")
 }
