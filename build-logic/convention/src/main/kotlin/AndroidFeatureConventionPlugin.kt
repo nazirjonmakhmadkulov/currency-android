@@ -36,6 +36,8 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 "api"(libs.findLibrary("timber").get())
 
                 "testImplementation"(libs.findLibrary("androidx.navigation.testing").get())
+                "testImplementation"(libs.findLibrary("junit").get())
+                "testImplementation"(libs.findLibrary("kotlinx.coroutines.test").get())
                 "androidTestImplementation"(
                     libs.findLibrary("androidx.lifecycle.runtimeTesting").get(),
                 )

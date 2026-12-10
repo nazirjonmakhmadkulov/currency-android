@@ -19,6 +19,7 @@ dependencies {
     api(projects.core.network)
     api(projects.core.domain)
 
+    testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.kotlinx.serialization.json)
 }

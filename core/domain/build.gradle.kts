@@ -17,4 +17,7 @@ dependencies {
     api(projects.core.datastore)
 
     implementation(libs.kotlinx.coroutines.core)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
