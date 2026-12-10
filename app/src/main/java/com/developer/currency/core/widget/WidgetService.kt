@@ -44,8 +44,8 @@ class WidgetService : Service() {
         if (charCode == null || charCode.trim { it <= ' ' }.isEmpty() || charCode.trim { it <= ' ' }.isEmpty()) {
             Timber.tag("null").d("=%s", charCode)
         } else {
-            if (charCode == "USD") views.setImageViewResource(R.id.appwidget_image, R.drawable.america)
-            if (charCode2 == "TJS") views.setImageViewResource(R.id.appwidget_imagetj, R.drawable.tajikistan)
+            if (charCode == "USD") views.setImageViewResource(R.id.appwidget_image, R.drawable.flag_usd)
+            if (charCode2 == "TJS") views.setImageViewResource(R.id.appwidget_imagetj, R.drawable.flag_tjs)
         }
 
         val theWidget = ComponentName(this, AppWidget::class.java)

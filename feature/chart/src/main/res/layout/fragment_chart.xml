@@ -41,7 +41,7 @@
                     app:shapeAppearanceOverlay="@style/roundedImageViewRounded"
                     app:strokeColor="@color/white"
                     app:strokeWidth="1dp"
-                    tools:src="@drawable/tajikistan" />
+                    tools:src="@drawable/flag_tjs" />
 
                 <TextView
                     android:id="@+id/name"

@@ -43,7 +43,7 @@ class CurrencyRemoteRepositoryImpl @Inject constructor(
                 currencyEntity.valId
             )
         } else {
-            if (currencyEntity.valId == 840 || currencyEntity.valId == 978 || currencyEntity.valId == 810) {
+            if (currencyEntity.valId == 840 || currencyEntity.valId == 978 || currencyEntity.valId == 643) {
                 currencyEntity.favoritesValute = 1
                 currencyEntity.favoritesConverter = 1
             }

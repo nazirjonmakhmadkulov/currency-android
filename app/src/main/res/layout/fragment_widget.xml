@@ -61,7 +61,7 @@
                         android:id="@+id/iconValute1"
                         android:layout_width="120dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/america" />
+                        android:src="@drawable/flag_usd" />
 
                     <TextView
                         android:id="@+id/name1"
@@ -95,7 +95,7 @@
                         android:id="@+id/iconValute2"
                         android:layout_width="120dp"
                         android:layout_height="60dp"
-                        android:src="@drawable/tajikistan" />
+                        android:src="@drawable/flag_tjs" />
 
                     <TextView
                         android:id="@+id/name2"

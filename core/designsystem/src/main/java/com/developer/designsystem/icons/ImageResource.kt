@@ -5,43 +5,75 @@ import android.graphics.drawable.Drawable
 import androidx.core.content.ContextCompat
 import com.developer.designsystem.R
 
-fun Context.getImageRes(img: String): Drawable? = when (img) {
-    "USD" -> ContextCompat.getDrawable(this, R.drawable.america)
-    "EUR" -> ContextCompat.getDrawable(this, R.drawable.european)
-    "CNY" -> ContextCompat.getDrawable(this, R.drawable.china)
-    "CHF" -> ContextCompat.getDrawable(this, R.drawable.switzerland)
-    "RUB" -> ContextCompat.getDrawable(this, R.drawable.russia)
-    "UZS" -> ContextCompat.getDrawable(this, R.drawable.uzbekistan)
-    "KGS" -> ContextCompat.getDrawable(this, R.drawable.kg)
-    "KZT" -> ContextCompat.getDrawable(this, R.drawable.kyrgyzstan)
-    "BYN" -> ContextCompat.getDrawable(this, R.drawable.belarus)
-    "IRR" -> ContextCompat.getDrawable(this, R.drawable.iran)
-    "AFN" -> ContextCompat.getDrawable(this, R.drawable.afghanistan)
-    "PKR" -> ContextCompat.getDrawable(this, R.drawable.pakistan)
-    "TRY" -> ContextCompat.getDrawable(this, R.drawable.turkey)
-    "TMT" -> ContextCompat.getDrawable(this, R.drawable.turkmenistan)
-    "GBP" -> ContextCompat.getDrawable(this, R.drawable.united_uingdom)
-    "AUD" -> ContextCompat.getDrawable(this, R.drawable.australia)
-    "DKK" -> ContextCompat.getDrawable(this, R.drawable.denmark)
-    "ISK" -> ContextCompat.getDrawable(this, R.drawable.iceland)
-    "CAD" -> ContextCompat.getDrawable(this, R.drawable.canada)
-    "KWD" -> ContextCompat.getDrawable(this, R.drawable.kuwait)
-    "NOK" -> ContextCompat.getDrawable(this, R.drawable.norway)
-    "SGD" -> ContextCompat.getDrawable(this, R.drawable.singapore)
-    "SEK" -> ContextCompat.getDrawable(this, R.drawable.sweden)
-    "JPY" -> ContextCompat.getDrawable(this, R.drawable.japan)
-    "AZN" -> ContextCompat.getDrawable(this, R.drawable.azerbaijan)
-    "AMD" -> ContextCompat.getDrawable(this, R.drawable.armenia)
-    "GEL" -> ContextCompat.getDrawable(this, R.drawable.georgia)
-    "MDL" -> ContextCompat.getDrawable(this, R.drawable.moldova)
-    "UAH" -> ContextCompat.getDrawable(this, R.drawable.ukraine)
-    "AED" -> ContextCompat.getDrawable(this, R.drawable.united_arabamirat)
-    "SAR" -> ContextCompat.getDrawable(this, R.drawable.saudi_arabi)
-    "INR" -> ContextCompat.getDrawable(this, R.drawable.india)
-    "PLN" -> ContextCompat.getDrawable(this, R.drawable.poland)
-    "MYR" -> ContextCompat.getDrawable(this, R.drawable.malaysia)
-    "THB" -> ContextCompat.getDrawable(this, R.drawable.thailand)
-    "MXN" -> ContextCompat.getDrawable(this, R.drawable.mexica)
-    "KRW" -> ContextCompat.getDrawable(this, R.drawable.south_korea)
-    else -> ContextCompat.getDrawable(this, R.drawable.tajikistan)
-}
+fun Context.getImageRes(img: String): Drawable? = ContextCompat.getDrawable(
+    this,
+    when (img) {
+        "AUD" -> R.drawable.flag_aud
+        "DZD" -> R.drawable.flag_dzd
+        "AED" -> R.drawable.flag_aed
+        "SAR" -> R.drawable.flag_sar
+        "ARS" -> R.drawable.flag_ars
+        "AMD" -> R.drawable.flag_amd
+        "AFN" -> R.drawable.flag_afn
+        "BYN" -> R.drawable.flag_byn
+        "BGN" -> R.drawable.flag_bgn
+        "VND" -> R.drawable.flag_vnd
+        "GEL" -> R.drawable.flag_gel
+        "DKK" -> R.drawable.flag_dkk
+        "NZD" -> R.drawable.flag_nzd
+        "USD" -> R.drawable.flag_usd
+        "GBP" -> R.drawable.flag_gbp
+        "IDR" -> R.drawable.flag_idr
+        "IQD" -> R.drawable.flag_iqd
+        "ISK" -> R.drawable.flag_isk
+        "ILS" -> R.drawable.flag_ils
+        "EUR" -> R.drawable.flag_eur
+        "CAD" -> R.drawable.flag_cad
+        "COP" -> R.drawable.flag_cop
+        "KRW" -> R.drawable.flag_krw
+        "KWD" -> R.drawable.flag_kwd
+        "KZT" -> R.drawable.flag_kzt
+        "QAR" -> R.drawable.flag_qar
+        "KGS" -> R.drawable.flag_kgs
+        "PLN" -> R.drawable.flag_pln
+        "LBP" -> R.drawable.flag_lbp
+        "MYR" -> R.drawable.flag_myr
+        "HUF" -> R.drawable.flag_huf
+        "MXN" -> R.drawable.flag_mxn
+        "EGP" -> R.drawable.flag_egp
+        "MDL" -> R.drawable.flag_mdl
+        "MNT" -> R.drawable.flag_mnt
+        "NPR" -> R.drawable.flag_npr
+        "NGN" -> R.drawable.flag_ngn
+        "NOK" -> R.drawable.flag_nok
+        "AZN" -> R.drawable.flag_azn
+        "PKR" -> R.drawable.flag_pkr
+        "RON" -> R.drawable.flag_ron
+        "RUB" -> R.drawable.flag_rub
+        "RSD" -> R.drawable.flag_rsd
+        "SGD" -> R.drawable.flag_sgd
+        "SYP" -> R.drawable.flag_syp
+        "THB" -> R.drawable.flag_thb
+        "TWD" -> R.drawable.flag_twd
+        "TND" -> R.drawable.flag_tnd
+        "TRY" -> R.drawable.flag_try
+        "TMT" -> R.drawable.flag_tmt
+        "UZS" -> R.drawable.flag_uzs
+        "UAH" -> R.drawable.flag_uah
+        "OMR" -> R.drawable.flag_omr
+        "JOD" -> R.drawable.flag_jod
+        "PHP" -> R.drawable.flag_php
+        "INR" -> R.drawable.flag_inr
+        "HKD" -> R.drawable.flag_hkd
+        "CZK" -> R.drawable.flag_czk
+        "CLP" -> R.drawable.flag_clp
+        "CNY" -> R.drawable.flag_cny
+        "JPY" -> R.drawable.flag_jpy
+        "ZAR" -> R.drawable.flag_zar
+        "CHF" -> R.drawable.flag_chf
+        "SEK" -> R.drawable.flag_sek
+        "IRR" -> R.drawable.flag_irr
+        "TJS" -> R.drawable.flag_tjs
+        else -> R.drawable.flag_tjs
+    }
+)

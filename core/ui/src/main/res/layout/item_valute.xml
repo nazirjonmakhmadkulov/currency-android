@@ -26,7 +26,7 @@
             app:shapeAppearanceOverlay="@style/roundedImageViewRounded"
             app:strokeColor="@color/purple_500"
             app:strokeWidth="1dp"
-            tools:src="@drawable/malaysia" />
+            tools:src="@drawable/flag_myr" />
 
         <TextView
             android:id="@+id/date"

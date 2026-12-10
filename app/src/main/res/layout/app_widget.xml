@@ -27,7 +27,7 @@
                 android:layout_width="75dp"
                 android:layout_height="55dp"
                 android:contentDescription="@null"
-                android:src="@drawable/america" />
+                android:src="@drawable/flag_usd" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -66,7 +66,7 @@
                 android:layout_width="75dp"
                 android:layout_height="55dp"
                 android:contentDescription="@null"
-                android:src="@drawable/tajikistan" />
+                android:src="@drawable/flag_tjs" />
 
             <LinearLayout
                 android:layout_width="wrap_content"

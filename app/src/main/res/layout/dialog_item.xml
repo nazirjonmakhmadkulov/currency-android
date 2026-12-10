@@ -16,7 +16,7 @@
         android:layout_height="60dp"
         android:contentDescription="@null"
         android:padding="12dp"
-        android:src="@drawable/tajikistan" />
+        android:src="@drawable/flag_tjs" />
 
     <TextView
         android:id="@+id/name_currency"
