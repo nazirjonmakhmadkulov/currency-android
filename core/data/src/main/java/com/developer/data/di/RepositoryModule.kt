@@ -10,6 +10,7 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -21,5 +22,6 @@ internal interface RepositoryModule {
     fun bindCurrencyLocalRepository(impl: CurrencyLocalRepositoryImpl): CurrencyLocalRepository
 
     @Binds
+    @Singleton
     fun bindCurrencyRemoteRepository(impl: CurrencyRemoteRepositoryImpl): CurrencyRemoteRepository
 }

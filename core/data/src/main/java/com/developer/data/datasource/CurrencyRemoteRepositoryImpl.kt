@@ -13,6 +13,8 @@ import com.developer.domain.model.Currency
 import com.developer.domain.repository.CurrencyRemoteRepository
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
 
 class CurrencyRemoteRepositoryImpl @Inject constructor(
@@ -21,8 +23,10 @@ class CurrencyRemoteRepositoryImpl @Inject constructor(
     private val historyDao: HistoryDao
 ) : CurrencyRemoteRepository {
 
-    override suspend fun getCurrencies(date: String, exp: String): List<Currency> {
-        return try {
+    private val syncMutex = Mutex()
+
+    override suspend fun getCurrencies(date: String, exp: String): List<Currency> = syncMutex.withLock {
+        try {
             val result = currencyRemoteDataSource.getRemoteValutes(date, exp)
             result.second.forEach { insertAndUpdateCurrency(result.first, it.toEntity()) }
             currencyDao.getFavoritesCurrencies().map { it.map { it.toModel() } }.first()

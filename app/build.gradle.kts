@@ -26,8 +26,8 @@ android {
         applicationId = "com.developer.valyutaapp"
         minSdk = 24
         targetSdk = 37
-        versionCode = 31
-        versionName = "2.6.9"
+        versionCode = 32
+        versionName = "2.7.0"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "UNIT_ID1", unitId1)
@@ -48,8 +48,8 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             signingConfig = signingConfigs.getByName("release")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

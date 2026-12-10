@@ -1,54 +1,31 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
+# Project-specific R8 rules for the release build.
 #
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Keep this file as small as possible: every extra -keep lowers the
+# optimization/obfuscation percentage reported by Google Play. AndroidX,
+# Retrofit, WorkManager, Hilt, Room, Firebase and the Yandex Ads SDK all ship
+# their own consumer rules, so they must not be duplicated here.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
-
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
--keep class com.shockwave.*
--ignorewarnings
--keepattributes *Annotation*
--keepattributes Exceptions
--keepattributes InnerClasses
--keepattributes Signature
+# Keep line numbers so Crashlytics can map stack traces back to the sources
+# (original names are restored from the uploaded mapping file).
 -keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
--keep class com.google.android.** { *; }
--keep class androidx.lifecycle.** { *; }
--keep class com.jakewharton.timber.** { *; }
--keep class com.google.android.gms.** { *; }
--keep class androidx.multidex.** { *; }
--keep class org.jetbrains.kotlinx.** { *; }
--keep class androidx.navigation.** { *; }
--keep class org.jetbrains.kotlinx.** { *; }
--keep class com.squareup.retrofit2.** { *; }
--keep class com.jakewharton.retrofit.** { *; }
--keep class androidx.work.** { *; }
+# Annotations and generic signatures are required by SimpleXML and Retrofit,
+# which read them reflectively.
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,AnnotationDefault
 
-#\ No newline at end of file
--keep class com.developer.currency**{*;}
+# SimpleXML (Retrofit converter) fills DTOs by reflection over annotated fields
+# and constructor parameters. SimpleXML does not rely on class names, so
+# obfuscation is still allowed; only the annotated members must survive.
+-keep,allowobfuscation class com.developer.network.model.** { *; }
 
+# SimpleXML reads annotation elements reflectively (attribute/element names,
+# inline flags). Without this R8 removes the annotation methods as unused and,
+# with them, the values in the annotations above, so parsing silently breaks.
+-keep,allowobfuscation @interface org.simpleframework.xml.** { *; }
+-dontwarn org.simpleframework.**
 
-# Keep generic signature of Call, Response (R8 full mode strips signatures from non-kept items).
- -keep,allowobfuscation,allowshrinking interface retrofit2.Call
- -keep,allowobfuscation,allowshrinking class retrofit2.Response
-
- # With R8 full mode generic signatures are stripped for classes that are not
- # kept. Suspend functions are wrapped in continuations where the type argument
- # is used.
- -keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
-#\ No newline at end of file
+# The navigation graph (navigation.xml) refers to Fragment classes by their
+# fully qualified names, and R8 cannot see those references. Keep the names and
+# the no-arg constructor, otherwise navigation crashes after minification.
+-keep class com.developer.** extends androidx.fragment.app.Fragment { <init>(...); }
