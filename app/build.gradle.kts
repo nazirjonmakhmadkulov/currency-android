@@ -26,7 +26,7 @@ android {
         applicationId = "com.developer.valyutaapp"
         minSdk = 24
         targetSdk = 37
-        versionCode = 32
+        versionCode = 33
         versionName = "2.7.0"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
