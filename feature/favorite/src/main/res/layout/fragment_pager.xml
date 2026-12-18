@@ -5,6 +5,7 @@
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/md_background"
     android:fitsSystemWindows="true"
     tools:context="com.developer.favorite.PagerFragment">
 
@@ -12,6 +13,7 @@
         android:id="@+id/appBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/md_surface"
         android:fitsSystemWindows="true"
         android:orientation="vertical"
         app:elevation="0dp">
@@ -30,29 +32,32 @@
                 app:layout_collapseMode="pin"
                 app:menu="@menu/menu_save"
                 app:navigationIcon="@drawable/ic_arrow_back"
-                app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+                app:navigationIconTint="@color/md_on_surface"
                 app:title="@string/favorites"
                 app:titleCentered="false"
-                app:titleTextColor="@color/white" />
+                app:titleTextColor="@color/md_on_surface" />
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tab_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/md_surface"
             android:contentDescription="@null"
             android:elevation="0dp"
             app:layout_collapseMode="pin"
             app:tabBackground="@android:color/transparent"
             app:tabGravity="fill"
-            app:tabIndicator="@color/purple_500"
-            app:tabIndicatorFullWidth="true"
-            app:tabIndicatorHeight="2dp"
+            app:tabIndicatorColor="@color/md_primary"
+            app:tabIndicatorFullWidth="false"
+            app:tabIndicatorHeight="3dp"
             app:tabMode="fixed"
             app:tabPaddingBottom="0dp"
             app:tabPaddingEnd="0dp"
             app:tabPaddingStart="0dp"
-            app:tabPaddingTop="0dp" />
+            app:tabPaddingTop="0dp"
+            app:tabSelectedTextColor="@color/md_primary"
+            app:tabTextColor="@color/md_on_surface_variant" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.viewpager2.widget.ViewPager2

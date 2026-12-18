@@ -2,6 +2,7 @@ package com.developer.chart
 
 import android.graphics.Color
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.View
 import android.widget.RadioButton
 import androidx.core.view.isVisible
@@ -26,6 +27,7 @@ import com.github.mikephil.charting.data.LineDataSet
 import com.github.mikephil.charting.formatter.IFillFormatter
 import com.github.mikephil.charting.formatter.ValueFormatter
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Job
 
 @AndroidEntryPoint
 class ChartFragment : Fragment(R.layout.fragment_chart) {
@@ -34,6 +36,7 @@ class ChartFragment : Fragment(R.layout.fragment_chart) {
     private val args: ChartFragmentArgs by navArgs()
     private val dateItems: MutableList<String> = mutableListOf()
     private var limit = 7
+    private var historiesJob: Job? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -72,77 +75,93 @@ class ChartFragment : Fragment(R.layout.fragment_chart) {
     }
 
     private fun getLocalHistories(limit: Int) {
-        viewModel.getLocalHistories(args.valId, limit).launchAndCollectIn(viewLifecycleOwner) {
+        historiesJob?.cancel()
+        historiesJob = viewModel.getLocalHistories(args.valId, limit).launchAndCollectIn(viewLifecycleOwner) {
             viewBinding.loading.isVisible = it.isEmpty()
             setCurrencies(it)
         }
     }
 
     private fun setCurrencies(valutes: List<History>) {
-        showBarChart(emptyList())
         dateItems.clear()
         dateItems.addAll(valutes.map { it.dates })
+        if (valutes.isEmpty()) {
+            viewBinding.chart.clear()
+            return
+        }
         showBarChart(valutes.asReversed())
     }
 
     private fun showBarChart(valutes: List<History>) = with(viewBinding) {
         val entries = ArrayList<Entry>()
-        val title = "color"
-        chart.setBackgroundColor(Color.WHITE)
-        // no description text
+        val lineColor = resolveColor(androidx.appcompat.R.attr.colorPrimary)
+        val textColor = resolveColor(com.google.android.material.R.attr.colorOnSurfaceVariant)
+        val gridColor = resolveColor(com.google.android.material.R.attr.colorOutlineVariant)
+
+        chart.setBackgroundColor(Color.TRANSPARENT)
         chart.description.isEnabled = false
-        // enable touch gestures
         chart.setTouchEnabled(true)
-        // enable scaling and dragging
         chart.isDragEnabled = true
         chart.setScaleEnabled(true)
-        // if disabled, scaling can be done on x- and y-axis separately
         chart.setPinchZoom(false)
         chart.setDrawGridBackground(false)
         chart.maxHighlightDistance = 300F
 
         val y = chart.axisLeft
         y.setLabelCount(6, false)
-        y.textColor = Color.BLACK
+        y.textColor = textColor
         y.setPosition(YAxis.YAxisLabelPosition.INSIDE_CHART)
-        y.setDrawGridLines(false)
-        y.axisLineColor = Color.WHITE
+        y.setDrawGridLines(true)
+        y.gridColor = gridColor
+        y.gridLineWidth = 0.8f
+        y.axisLineColor = Color.TRANSPARENT
         chart.axisRight.isEnabled = false
-        chart.legend.isEnabled = true
+        chart.legend.isEnabled = false
 
         val xAxis: XAxis = viewBinding.chart.xAxis
-
-        if (valutes.isNotEmpty() && valutes.size > 2) {
-            xAxis.valueFormatter = object : ValueFormatter() {
-                override fun getFormattedValue(value: Float): String {
-                    return Utils.dateFormatChart(valutes[value.toInt()].dates)
-                }
+        xAxis.position = XAxis.XAxisPosition.BOTTOM
+        xAxis.textColor = textColor
+        xAxis.setDrawGridLines(false)
+        xAxis.axisLineColor = Color.TRANSPARENT
+        xAxis.granularity = 1f
+        xAxis.valueFormatter = object : ValueFormatter() {
+            override fun getFormattedValue(value: Float): String {
+                if (valutes.isEmpty()) return ""
+                val index = value.toInt().coerceIn(valutes.indices)
+                return Utils.dateFormatChart(valutes[index].dates)
             }
         }
-        // fit the data into a bar
+
         for (i in valutes.indices) {
             val barEntry = Entry(i.toFloat(), valutes[i].value.toFloat())
             entries.add(barEntry)
         }
-        val barDataSet = LineDataSet(entries, title)
+        val barDataSet = LineDataSet(entries, "rate")
         val data = LineData(barDataSet)
         barDataSet.mode = LineDataSet.Mode.CUBIC_BEZIER
         barDataSet.cubicIntensity = 0.2f
         barDataSet.setDrawFilled(true)
         barDataSet.setDrawCircles(false)
-        barDataSet.lineWidth = 1.8f
-        barDataSet.circleRadius = 4f
-        barDataSet.setCircleColor(Color.rgb(104, 248, 175))
-        barDataSet.highLightColor = Color.rgb(104, 248, 175)
-        barDataSet.color = Color.rgb(104, 248, 175)
-        barDataSet.fillColor = Color.rgb(104, 248, 175)
-        barDataSet.fillAlpha = 100
+        barDataSet.lineWidth = 2.4f
+        barDataSet.circleRadius = 3.5f
+        barDataSet.setCircleColor(lineColor)
+        barDataSet.highLightColor = lineColor
+        barDataSet.color = lineColor
+        barDataSet.fillColor = lineColor
+        barDataSet.fillAlpha = 48
         barDataSet.setDrawHorizontalHighlightIndicator(false)
+        barDataSet.setDrawVerticalHighlightIndicator(false)
         barDataSet.fillFormatter = IFillFormatter { _, _ -> chart.axisLeft.axisMinimum }
-
+        barDataSet.valueTextColor = textColor
         barDataSet.valueTextSize = 12f
         data.setDrawValues(false)
         viewBinding.chart.data = data
         viewBinding.chart.invalidate()
+    }
+
+    private fun resolveColor(attrRes: Int): Int {
+        val typedValue = TypedValue()
+        requireContext().theme.resolveAttribute(attrRes, typedValue, true)
+        return typedValue.data
     }
 }

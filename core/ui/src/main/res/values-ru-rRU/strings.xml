@@ -46,6 +46,7 @@
 
     <string name="share">Поделиться</string>
     <string name="other">Другие</string>
+    <string name="save">Сохранить</string>
 
     <string name="version">Версия %1$s</string>
 </resources>

@@ -10,7 +10,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -31,5 +31,5 @@ class ChartViewModel @Inject constructor(
     }
 
     fun getLocalHistories(valId: Int, day: Int): Flow<List<History>> =
-        historyUseCase.getLocalHistories(valId, day).take(day + 1)
+        historyUseCase.getLocalHistories(valId, day).map { it.take(day) }
 }

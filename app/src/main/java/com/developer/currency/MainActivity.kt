@@ -86,7 +86,7 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         val snackBarNetwork =
             Snackbar
                 .make(this.viewBinding.root, getString(R.string.not_connected), Snackbar.LENGTH_INDEFINITE)
-                .setBackgroundTint(ContextCompat.getColor(this@MainActivity, R.color.peach))
+                .setBackgroundTint(ContextCompat.getColor(this@MainActivity, R.color.md_error))
         val view: View = snackBarNetwork.view
         val params: CoordinatorLayout.LayoutParams = view.layoutParams as CoordinatorLayout.LayoutParams
         params.gravity = Gravity.TOP

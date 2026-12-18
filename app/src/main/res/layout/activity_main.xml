@@ -4,6 +4,7 @@
     android:id="@+id/container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/md_background"
     android:fitsSystemWindows="false"
     android:orientation="vertical">
 
@@ -20,7 +21,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:fitsSystemWindows="true"
+        android:background="@color/md_surface_container"
         android:orientation="vertical">
 
         <com.yandex.mobile.ads.banner.BannerAdView
@@ -33,8 +34,7 @@
             style="@style/bottomNavigationViewStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:elevation="4dp"
-            app:labelVisibilityMode="labeled"
+            app:labelVisibilityMode="unlabeled"
             app:menu="@menu/bottom_nav_menu" />
     </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

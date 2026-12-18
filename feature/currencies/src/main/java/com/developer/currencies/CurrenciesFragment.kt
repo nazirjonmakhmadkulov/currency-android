@@ -30,7 +30,8 @@ class CurrenciesFragment : Fragment(R.layout.fragment_currencies) {
     }
 
     private fun swipeRefresh() = with(viewBinding) {
-        swipe.setColorSchemeResources(R.color.black_second)
+        swipe.setColorSchemeResources(R.color.md_primary, R.color.md_secondary)
+        swipe.setProgressBackgroundColorSchemeResource(R.color.md_surface_container_high)
         swipe.setOnRefreshListener {
             viewModel.getRemoteCurrencies(Utils.getDate(), PATH_EXP)
             swipe.isRefreshing = false

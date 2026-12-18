@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 dark color scheme -->
+    <color name="md_primary">#9ECAFF</color>
+    <color name="md_on_primary">#003258</color>
+    <color name="md_primary_container">#00497D</color>
+    <color name="md_on_primary_container">#D1E4FF</color>
+
+    <color name="md_secondary">#84D4D3</color>
+    <color name="md_on_secondary">#003737</color>
+    <color name="md_secondary_container">#004F4F</color>
+    <color name="md_on_secondary_container">#9CF1EF</color>
+
+    <color name="md_tertiary">#F5BE48</color>
+    <color name="md_on_tertiary">#412D00</color>
+    <color name="md_tertiary_container">#5D4200</color>
+    <color name="md_on_tertiary_container">#FFDEA6</color>
+
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+
+    <color name="md_background">#101418</color>
+    <color name="md_on_background">#E1E2E8</color>
+    <color name="md_surface">#101418</color>
+    <color name="md_on_surface">#E1E2E8</color>
+    <color name="md_surface_variant">#42474E</color>
+    <color name="md_on_surface_variant">#C2C7CF</color>
+    <color name="md_outline">#8C9199</color>
+    <color name="md_outline_variant">#42474E</color>
+
+    <color name="md_surface_dim">#101418</color>
+    <color name="md_surface_bright">#363A3F</color>
+    <color name="md_surface_container_lowest">#0B0E11</color>
+    <color name="md_surface_container_low">#191C20</color>
+    <color name="md_surface_container">#1D2024</color>
+    <color name="md_surface_container_high">#272A2F</color>
+    <color name="md_surface_container_highest">#32353A</color>
+
+    <color name="md_inverse_surface">#E1E2E8</color>
+    <color name="md_inverse_on_surface">#2F3033</color>
+    <color name="md_inverse_primary">#0061A4</color>
+    <color name="md_scrim">#000000</color>
+
+    <!-- Brand / widget -->
+    <color name="splash_background">#00497D</color>
+    <color name="widget_gradient_start">#00538A</color>
+    <color name="widget_gradient_end">#002B4F</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="icon_tint">@color/md_on_surface_variant</color>
+    <color name="favorite_active">@color/md_primary</color>
+    <color name="favorite_inactive">@color/md_outline</color>
+</resources>
