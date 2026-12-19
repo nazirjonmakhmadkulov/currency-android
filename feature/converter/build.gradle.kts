@@ -5,7 +5,6 @@ plugins {
 
 android {
     namespace = "com.developer.converter"
-    viewBinding.enable = true
 }
 
 dependencies {}

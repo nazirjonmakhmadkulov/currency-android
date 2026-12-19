@@ -10,7 +10,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -30,6 +30,7 @@ class ChartViewModel @Inject constructor(
         historyUseCase.getRemoteHistories(d1, d2, cn, cs, exp)
     }
 
+    // take(day + 1) ограничивает число эмиссий Flow (при day = 0 берётся только первая)
     fun getLocalHistories(valId: Int, day: Int): Flow<List<History>> =
-        historyUseCase.getLocalHistories(valId, day).map { it.take(day) }
+        historyUseCase.getLocalHistories(valId, day).take(day + 1)
 }

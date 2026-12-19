@@ -10,7 +10,6 @@ android {
             isIncludeAndroidResources = true
         }
     }
-    viewBinding.enable = true
 }
 
 dependencies {
@@ -18,8 +17,4 @@ dependencies {
     api(projects.core.designsystem)
 
     implementation(libs.androidx.fragment.ktx)
-    implementation(libs.material)
-
-    // Shimmer
-    implementation(libs.shimmer)
 }

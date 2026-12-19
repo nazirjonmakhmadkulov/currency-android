@@ -11,6 +11,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class FavoriteViewModel @Inject constructor(private val currencyUseCase: CurrencyUseCase) : ViewModel() {
+    fun fetchCurrencies(): Flow<List<Currency>> = currencyUseCase.getLocalCurrencies()
     fun fetchFavorites(): Flow<List<Currency>> = currencyUseCase.getFavoriteLocalCurrencies()
     fun fetchConverters(): Flow<List<Currency>> = currencyUseCase.getConverterLocalCurrencies()
     fun updateLocalCurrency(currency: Currency) = viewModelScope.launch {

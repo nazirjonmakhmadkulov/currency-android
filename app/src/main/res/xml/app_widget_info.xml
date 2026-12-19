@@ -2,7 +2,7 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:initialKeyguardLayout="@layout/app_widget"
     android:initialLayout="@layout/app_widget"
-    android:minHeight="80dp"
+    android:minHeight="64dp"
     android:minWidth="160dp"
     android:previewImage="@drawable/flag_tjs"
     android:resizeMode="horizontal|vertical"

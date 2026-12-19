@@ -1,9 +1,6 @@
 package com.developer.common
 
 import android.annotation.SuppressLint
-import android.graphics.Color
-import android.view.Window
-import android.view.WindowManager
 import java.math.RoundingMode
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
@@ -39,18 +36,6 @@ object Utils {
         val formatter = SimpleDateFormat("yyyy-MM-dd")
         val parser = SimpleDateFormat("dd MMM")
         return parser.format(formatter.parse(date)!!)
-    }
-
-    @Suppress("DEPRECATION")
-    fun setStatusBar(window: Window) {
-        setWindowFlag(window, WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS, false)
-        window.statusBarColor = Color.TRANSPARENT
-    }
-
-    private fun setWindowFlag(window: Window, bits: Int, on: Boolean) {
-        val winParams = window.attributes
-        winParams.flags = if (on) winParams.flags or bits else winParams.flags and bits.inv()
-        window.attributes = winParams
     }
 }
 

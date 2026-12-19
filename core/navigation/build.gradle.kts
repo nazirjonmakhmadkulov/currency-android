@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.currency.android.library)
-    alias(libs.plugins.android.navigation.safeargs)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -8,6 +8,6 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.navigation.fragment.ktx)
-    implementation(libs.androidx.navigation.ui.ktx)
+    api(libs.androidx.navigation3.runtime)
+    implementation(libs.kotlinx.serialization.json)
 }

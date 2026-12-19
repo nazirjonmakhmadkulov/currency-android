@@ -6,7 +6,6 @@ plugins {
     alias(libs.plugins.currency.android.application.compose)
 //    alias(libs.plugins.currency.android.application.flavors)
     alias(libs.plugins.currency.android.application.firebase)
-    alias(libs.plugins.android.navigation.safeargs)
     alias(libs.plugins.currency.hilt)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ktlint)
@@ -108,7 +107,6 @@ android {
 
     kotlin.jvmToolchain(17)
 
-    buildFeatures.viewBinding = true
     buildFeatures.buildConfig = true
     namespace = "com.developer.currency"
 }
@@ -131,14 +129,15 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.preference.ktx)
 
-    implementation(libs.viewbinding.noreflection)
-
-    // Fragment
-    implementation(libs.androidx.fragment.ktx)
-    implementation(libs.androidx.navigation.fragment.ktx)
-    implementation(libs.androidx.navigation.ui.ktx)
+    // Compose navigation
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.lifecycle.runtimeCompose)
+    implementation(libs.androidx.lifecycle.viewModelCompose)
+    implementation(libs.androidx.lifecycle.viewModelNavigation3)
 
     implementation(libs.androidx.work.ktx)
     implementation(libs.hilt.ext.work)
@@ -152,7 +151,5 @@ dependencies {
     implementation(libs.paperdb)
 
     implementation(libs.mobileads)
-
-    // Shimmer
-    implementation(libs.shimmer)
+    implementation(libs.mobileads.compose)
 }

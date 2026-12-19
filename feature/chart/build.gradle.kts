@@ -5,9 +5,6 @@ plugins {
 
 android {
     namespace = "com.developer.chart"
-    viewBinding.enable = true
 }
 
-dependencies {
-    implementation(libs.mpandroidchart)
-}
+dependencies {}

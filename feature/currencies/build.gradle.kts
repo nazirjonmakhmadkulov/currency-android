@@ -5,7 +5,6 @@ plugins {
 
 android {
     namespace = "com.developer.currencies"
-    viewBinding.enable = true
 }
 
 dependencies {}

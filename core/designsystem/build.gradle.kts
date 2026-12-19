@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.currency.android.library)
+    alias(libs.plugins.currency.android.library.compose)
 }
 
 android {
@@ -9,18 +10,14 @@ android {
             isIncludeAndroidResources = true
         }
     }
-
-    viewBinding.enable = true
 }
 
 dependencies {
     api(projects.core.common)
+    api(projects.core.domain)
 
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.material)
     implementation(libs.viewbinding.noreflection)
     implementation(libs.kotlinx.coroutines.android)
-
-    // Shimmer
-    implementation(libs.shimmer)
 }

@@ -17,9 +17,9 @@
     <string name="pol_update">12-и часовой режим</string>
 
     <string name="theme_app">Темы приложения</string>
-    <string name="theme_system">Как в системе</string>
-    <string name="theme_light">Светлая тема</string>
-    <string name="theme_dark">Тёмная тема</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
 
     <string name="auto_enable">Включить</string>
     <string name="favorites">Избранное</string>
@@ -49,4 +49,44 @@
     <string name="save">Сохранить</string>
 
     <string name="version">Версия %1$s</string>
+
+    <string name="rates_title">Курсы валют</string>
+    <string name="updated_date">Курсы на %1$s</string>
+    <string name="refresh">Обновить</string>
+    <string name="edit_favorites">Изменить избранное</string>
+    <string name="edit_converter">Валюты конвертера</string>
+    <string name="favorites_empty_title">Нет избранных валют</string>
+    <string name="favorites_empty_text">Выберите валюты в избранном, чтобы видеть их курсы здесь</string>
+    <string name="choose_currencies">Выбрать валюты</string>
+    <string name="currencies_empty_title">Курсов пока нет</string>
+    <string name="currencies_empty_text">Потяните для обновления или проверьте подключение к интернету</string>
+    <string name="search_hint">Поиск валюты</string>
+    <string name="nothing_found">Ничего не найдено</string>
+    <string name="converter_subtitle">Курсы Национального банка Таджикистана</string>
+    <string name="converter_empty">Валюты для конвертации не выбраны</string>
+    <string name="tjs_name">Таджикский сомони</string>
+    <string name="picker_title_favorites">Избранные валюты</string>
+    <string name="picker_title_converter">Валюты конвертера</string>
+    <string name="picker_subtitle">Нажмите на звезду, чтобы добавить или убрать</string>
+    <string name="chart_min">Мин</string>
+    <string name="chart_max">Макс</string>
+    <string name="chart_change">Изменение</string>
+    <string name="chart_no_data">Нет данных за период</string>
+    <string name="settings_data_section">Данные</string>
+    <string name="settings_appearance_section">Оформление</string>
+    <string name="settings_currencies_section">Валюты</string>
+    <string name="settings_about_section">О приложении</string>
+    <string name="settings_widget_summary">Настроить виджет на главном экране</string>
+    <string name="widget_title">Виджет</string>
+    <string name="widget_subtitle">Выберите валюту и курс для виджета</string>
+    <string name="widget_currency">Валюта</string>
+    <string name="widget_nominal">Номинал</string>
+    <string name="widget_value">Курс в сомони</string>
+    <string name="widget_select_currency">Выберите валюту</string>
+    <string name="widget_saved">Виджет обновлён</string>
+    <string name="change">Изменить</string>
+    <string name="add_favorite">Добавить в избранное</string>
+    <string name="remove_favorite">Убрать из избранного</string>
+    <string name="back">Назад</string>
+    <string name="widget_rate_date">Курс НБТ  %1$s</string>
 </resources>

@@ -45,8 +45,9 @@
 
     <!-- Brand / widget -->
     <color name="splash_background">#00497D</color>
-    <color name="widget_gradient_start">#00538A</color>
-    <color name="widget_gradient_end">#002B4F</color>
+    <color name="widget_gradient_start">#2456C8</color>
+    <color name="widget_gradient_center">#1749A8</color>
+    <color name="widget_gradient_end">#0A2A63</color>
 
     <color name="white">#FFFFFFFF</color>
     <color name="icon_tint">@color/md_on_surface_variant</color>

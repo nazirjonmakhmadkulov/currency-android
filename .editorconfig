@@ -18,6 +18,7 @@ ktlint_disabled_rules=no-wildcard-imports, package-name, filename, final-newline
 
 ktlint_code_style = ktlint_official
 ktlint_ignore_back_ticked_identifier = true
+ktlint_function_naming_ignore_when_annotated_with = Composable
 
 # Experimental rules run by default run on the ktlint code base itself. Experimental rules should not be released if
 # we are not pleased ourselves with the results on the ktlint code base.

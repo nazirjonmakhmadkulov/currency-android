@@ -5,7 +5,6 @@ plugins {
 
 android {
     namespace = "com.developer.home"
-    viewBinding.enable = true
 }
 
 dependencies {}

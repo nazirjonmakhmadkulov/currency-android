@@ -31,11 +31,6 @@
             </intent-filter>
         </activity>
 
-        <service
-            android:name=".core.widget.WidgetService"
-            android:enabled="true"
-            android:exported="false" />
-
         <receiver
             android:name=".core.widget.AppWidget"
             android:exported="true"

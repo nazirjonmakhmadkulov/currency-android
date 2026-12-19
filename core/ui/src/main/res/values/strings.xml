@@ -17,9 +17,9 @@
     <string name="pol_update">12-hour mode</string>
 
     <string name="theme_app">Application theme</string>
-    <string name="theme_system">System default</string>
-    <string name="theme_light">Light theme</string>
-    <string name="theme_dark">Dark theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
 
     <string name="auto_enable">Turn on</string>
     <string name="favorites">Favourites</string>
@@ -42,7 +42,7 @@
     <string name="more">More</string>
     <string name="update">Updated</string>
 
-    <string name="not_connected">⚠️ Вы не подключены к Интернету</string>
+    <string name="not_connected">⚠️ You are not connected to the Internet</string>
     <string name="zero" translatable="false">0.0</string>
     <string name="tjs" translatable="false">TJS</string>
 
@@ -51,4 +51,44 @@
     <string name="save">Save</string>
 
     <string name="version">Version %1$s</string>
+
+    <string name="rates_title">Exchange rates</string>
+    <string name="updated_date">Rates for %1$s</string>
+    <string name="refresh">Refresh</string>
+    <string name="edit_favorites">Edit favourites</string>
+    <string name="edit_converter">Converter currencies</string>
+    <string name="favorites_empty_title">No favourite currencies</string>
+    <string name="favorites_empty_text">Choose currencies in favourites to see their rates here</string>
+    <string name="choose_currencies">Choose currencies</string>
+    <string name="currencies_empty_title">No rates yet</string>
+    <string name="currencies_empty_text">Pull to refresh or check your internet connection</string>
+    <string name="search_hint">Search currency</string>
+    <string name="nothing_found">Nothing found</string>
+    <string name="converter_subtitle">Rates of the National Bank of Tajikistan</string>
+    <string name="converter_empty">No currencies selected for conversion</string>
+    <string name="tjs_name">Tajik somoni</string>
+    <string name="picker_title_favorites">Favourite currencies</string>
+    <string name="picker_title_converter">Converter currencies</string>
+    <string name="picker_subtitle">Tap the star to add or remove</string>
+    <string name="chart_min">Min</string>
+    <string name="chart_max">Max</string>
+    <string name="chart_change">Change</string>
+    <string name="chart_no_data">No data for the period</string>
+    <string name="settings_data_section">Data</string>
+    <string name="settings_appearance_section">Appearance</string>
+    <string name="settings_currencies_section">Currencies</string>
+    <string name="settings_about_section">About</string>
+    <string name="settings_widget_summary">Configure the home screen widget</string>
+    <string name="widget_title">Widget</string>
+    <string name="widget_subtitle">Choose a currency and rate for the widget</string>
+    <string name="widget_currency">Currency</string>
+    <string name="widget_nominal">Nominal</string>
+    <string name="widget_value">Rate in TJS</string>
+    <string name="widget_select_currency">Select currency</string>
+    <string name="widget_saved">Widget updated</string>
+    <string name="change">Change</string>
+    <string name="add_favorite">Add to favourites</string>
+    <string name="remove_favorite">Remove from favourites</string>
+    <string name="back">Back</string>
+    <string name="widget_rate_date">NBT rate  %1$s</string>
 </resources>

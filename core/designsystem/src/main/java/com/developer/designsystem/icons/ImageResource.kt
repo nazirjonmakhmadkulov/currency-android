@@ -2,11 +2,14 @@ package com.developer.designsystem.icons
 
 import android.content.Context
 import android.graphics.drawable.Drawable
+import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import com.developer.designsystem.R
 
-fun Context.getImageRes(img: String): Drawable? = ContextCompat.getDrawable(
-    this,
+fun Context.getImageRes(img: String): Drawable? = ContextCompat.getDrawable(this, flagRes(img))
+
+@DrawableRes
+fun flagRes(img: String): Int =
     when (img) {
         "AUD" -> R.drawable.flag_aud
         "DZD" -> R.drawable.flag_dzd
@@ -76,4 +79,3 @@ fun Context.getImageRes(img: String): Drawable? = ContextCompat.getDrawable(
         "TJS" -> R.drawable.flag_tjs
         else -> R.drawable.flag_tjs
     }
-)

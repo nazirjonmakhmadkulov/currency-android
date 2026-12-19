@@ -1,4 +1,3 @@
-
 import com.developer.currency.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -22,17 +21,12 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 "implementation"(libs.findLibrary("androidx.hilt.navigation.compose").get())
                 "implementation"(libs.findLibrary("androidx.lifecycle.runtimeCompose").get())
                 "implementation"(libs.findLibrary("androidx.lifecycle.viewModelCompose").get())
-                "implementation"(libs.findLibrary("androidx.navigation.compose").get())
+                "implementation"(libs.findLibrary("androidx.navigation3.runtime").get())
                 "implementation"(libs.findLibrary("androidx.tracing.ktx").get())
                 "implementation"(libs.findLibrary("kotlinx.serialization.json").get())
 
                 "implementation"(libs.findLibrary("androidx.core.ktx").get())
                 "implementation"(libs.findLibrary("androidx.appcompat").get())
-                "implementation"(libs.findLibrary("androidx.swiperefreshlayout").get())
-                "implementation"(libs.findLibrary("material").get())
-                "implementation"(libs.findLibrary("androidx.navigation.fragment.ktx").get())
-                "implementation"(libs.findLibrary("androidx.navigation.ui.ktx").get())
-                "implementation"(libs.findLibrary("viewbinding.noreflection").get())
                 "api"(libs.findLibrary("timber").get())
 
                 "testImplementation"(libs.findLibrary("androidx.navigation.testing").get())

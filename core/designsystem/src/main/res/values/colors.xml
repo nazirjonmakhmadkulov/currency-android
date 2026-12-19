@@ -43,8 +43,9 @@
     <color name="md_scrim">#000000</color>
 
     <color name="splash_background">#0061A4</color>
-    <color name="widget_gradient_start">#0061A4</color>
-    <color name="widget_gradient_end">#003E73</color>
+    <color name="widget_gradient_start">#3B82F6</color>
+    <color name="widget_gradient_center">#155EEF</color>
+    <color name="widget_gradient_end">#0B3B8C</color>
 
     <color name="white">#FFFFFFFF</color>
     <color name="icon_tint">@color/md_on_surface_variant</color>
